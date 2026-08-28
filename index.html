@@ -1,0 +1,1029 @@
+<title>Petites Cuillères</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;1,7..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+
+<style>
+  :root{
+    --bg:#FAFBF7; --surface:#FFFFFF; --surface-2:#F3F5EC; --surface-3:#EDF0E4;
+    --ink:#23291F; --muted:#6B7360; --border:#E4E7DC;
+    --leaf:#3F7D4E; --leaf-soft:#E8F1E5;
+    --fruit:#D9803F; --fruit-soft:#F7E9DD;
+    --berry:#9B4A6B; --berry-soft:#F1E2E9;
+    --frost:#3D6E86; --frost-soft:#E2EDF2;
+    --warn:#B23B3B;
+    --shadow:0 1px 2px rgba(35,41,31,.05), 0 8px 24px -12px rgba(35,41,31,.12);
+    --maxw:1200px;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --bg:#15180F; --surface:#1E2216; --surface-2:#242A1B; --surface-3:#2B3220;
+      --ink:#E9ECE0; --muted:#9AA38C; --border:#333A28;
+      --leaf:#82BC8D; --leaf-soft:#25311F;
+      --fruit:#E3A375; --fruit-soft:#332619;
+      --berry:#DA92AE; --berry-soft:#33202A;
+      --frost:#8CBBD1; --frost-soft:#1C2A31;
+      --warn:#E88A8A;
+      --shadow:0 1px 2px rgba(0,0,0,.3), 0 10px 30px -14px rgba(0,0,0,.6);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#15180F; --surface:#1E2216; --surface-2:#242A1B; --surface-3:#2B3220;
+    --ink:#E9ECE0; --muted:#9AA38C; --border:#333A28;
+    --leaf:#82BC8D; --leaf-soft:#25311F;
+    --fruit:#E3A375; --fruit-soft:#332619;
+    --berry:#DA92AE; --berry-soft:#33202A;
+    --frost:#8CBBD1; --frost-soft:#1C2A31;
+    --warn:#E88A8A;
+    --shadow:0 1px 2px rgba(0,0,0,.3), 0 10px 30px -14px rgba(0,0,0,.6);
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth; scroll-padding-top:96px}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Literata",Georgia,"Times New Roman",serif;
+    font-size:17px; line-height:1.62; -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{font-family:"Bricolage Grotesque",system-ui,sans-serif; font-weight:600; line-height:1.15; text-wrap:balance; margin:0}
+  a{color:var(--leaf)}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+  .label{font-family:"IBM Plex Mono",ui-monospace,monospace; font-size:11.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted)}
+  .num{font-variant-numeric:tabular-nums}
+
+  header.top{position:sticky; top:0; z-index:40; background:color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter:blur(10px); border-bottom:1px solid var(--border)}
+  .top-inner{max-width:var(--maxw); margin:0 auto; padding:11px 22px; display:flex; align-items:center; gap:14px; flex-wrap:wrap}
+  .brand{display:flex; align-items:center; gap:10px; font-family:"Bricolage Grotesque",sans-serif; font-weight:700; font-size:18px; letter-spacing:-.01em}
+  .spoon{width:25px;height:25px;flex:none}
+  .tabs{display:flex; gap:4px; background:var(--surface-2); border:1px solid var(--border); border-radius:999px; padding:3px}
+  .tabs button{
+    font-family:"IBM Plex Mono",monospace; font-size:12px; letter-spacing:.02em;
+    border:0; background:transparent; color:var(--muted); padding:6px 13px; border-radius:999px; cursor:pointer;
+  }
+  .tabs button[aria-selected="true"]{background:var(--surface); color:var(--leaf); box-shadow:var(--shadow)}
+  .tabs button:hover{color:var(--ink)}
+  .top-spacer{flex:1}
+  .icon-btn{font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--muted); background:var(--surface-2); border:1px solid var(--border); border-radius:999px; padding:6px 12px; cursor:pointer}
+  .icon-btn:hover{color:var(--ink)}
+
+  .hero{max-width:var(--maxw); margin:0 auto; padding:48px 22px 26px}
+  .hero .kicker{color:var(--leaf); font-weight:500}
+  .hero h1{font-size:clamp(2rem,5vw,3.3rem); letter-spacing:-.022em; margin:14px 0 0}
+  .hero p.lede{font-size:clamp(1.02rem,1.8vw,1.18rem); color:var(--muted); max-width:62ch; margin:16px 0 0}
+  .hero .meta{display:flex; flex-wrap:wrap; gap:10px 30px; margin-top:24px}
+  .hero .meta div{display:flex; flex-direction:column; gap:1px}
+  .hero .meta .v{font-family:"Bricolage Grotesque",sans-serif; font-weight:600; font-size:1.02rem}
+
+  .disclaimer{max-width:var(--maxw); margin:6px auto 0; padding:15px 20px; background:var(--berry-soft); border:1px solid color-mix(in srgb,var(--berry) 35%,var(--border)); border-radius:14px; font-size:14.5px}
+  .disclaimer strong{color:var(--berry)}
+
+  .panel[hidden]{display:none}
+
+  .layout{display:grid; grid-template-columns:224px 1fr; gap:38px; align-items:start; padding:36px 22px 80px; max-width:var(--maxw); margin:0 auto}
+  nav.rail{position:sticky; top:78px}
+  nav.rail ol{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:1px; border-left:2px solid var(--border)}
+  nav.rail a{display:block; padding:6px 12px; margin-left:-2px; border-left:2px solid transparent; color:var(--muted); text-decoration:none; font-size:13.5px; line-height:1.3}
+  nav.rail a .n{font-family:"IBM Plex Mono",monospace; font-size:10.5px; display:block; opacity:.75}
+  nav.rail a:hover{color:var(--ink)}
+  nav.rail a.active{color:var(--leaf); border-left-color:var(--leaf); font-weight:500}
+  main{min-width:0}
+
+  .step{background:var(--surface); border:1px solid var(--border); border-radius:18px; padding:28px 28px 24px; margin-bottom:24px; box-shadow:var(--shadow); scroll-margin-top:92px}
+  .step-head{display:flex; align-items:baseline; gap:13px; flex-wrap:wrap; border-bottom:1px solid var(--border); padding-bottom:14px; margin-bottom:18px}
+  .step-num{font-family:"IBM Plex Mono",monospace; font-weight:500; font-size:12.5px; color:var(--leaf); background:var(--leaf-soft); padding:4px 10px; border-radius:8px; white-space:nowrap}
+  .step-head h2{font-size:1.42rem; letter-spacing:-.015em; flex:1; min-width:200px}
+  .step-age{font-family:"IBM Plex Mono",monospace; font-size:12.5px; color:var(--muted); white-space:nowrap}
+
+  .season-band{display:flex; gap:11px; align-items:flex-start; padding:11px 14px; border-radius:11px; background:var(--fruit-soft); border:1px solid color-mix(in srgb,var(--fruit) 28%,var(--border)); font-size:14px; margin-bottom:18px}
+  .season-band .ic{flex:none; color:var(--fruit); font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.06em; text-transform:uppercase; padding-top:3px}
+
+  .step-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:16px 24px; margin-bottom:18px}
+  .field .label{display:block; margin-bottom:4px}
+  .field p{margin:0; font-size:15.5px}
+
+  .callout{display:flex; gap:11px; padding:13px 15px; border-radius:11px; font-size:14.5px; margin-top:14px; background:var(--surface-2); border:1px solid var(--border)}
+  .callout .ic{flex:none; font-family:"IBM Plex Mono",monospace; font-weight:500; font-size:11px; letter-spacing:.06em; text-transform:uppercase; padding-top:3px}
+  .callout.q{background:var(--leaf-soft); border-color:color-mix(in srgb,var(--leaf) 28%,var(--border))}
+  .callout.q .ic{color:var(--leaf)}
+  .callout.a{background:var(--berry-soft); border-color:color-mix(in srgb,var(--berry) 28%,var(--border))}
+  .callout.a .ic{color:var(--berry)}
+
+  details.week{border:1px solid var(--border); border-radius:13px; margin-top:12px; overflow:hidden; background:var(--surface)}
+  details.week > summary{
+    cursor:pointer; list-style:none; padding:11px 16px; background:var(--surface-2);
+    font-family:"IBM Plex Mono",monospace; font-size:12.5px; color:var(--muted);
+    display:flex; align-items:center; gap:10px;
+  }
+  details.week > summary::-webkit-details-marker{display:none}
+  details.week > summary::before{content:"▸"; color:var(--leaf); font-size:11px}
+  details.week[open] > summary::before{content:"▾"}
+  details.week > summary strong{color:var(--ink); font-weight:500}
+  details.week > summary:hover strong{color:var(--leaf)}
+
+  .mini-print{
+    margin-left:auto; font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.03em;
+    color:var(--muted); background:var(--surface); border:1px solid var(--border);
+    border-radius:7px; padding:3px 9px; cursor:pointer; white-space:nowrap;
+  }
+  .mini-print:hover{color:var(--leaf); border-color:var(--leaf)}
+  .month-head .mini-print{margin-left:0}
+  .print-only-head{display:none}
+
+  .dayscroll{overflow-x:auto}
+  table.days{width:100%; border-collapse:collapse; min-width:620px}
+  table.days th{
+    text-align:left; font-family:"IBM Plex Mono",monospace; font-weight:500; font-size:10.5px;
+    letter-spacing:.1em; text-transform:uppercase; color:var(--muted);
+    padding:9px 13px; border-bottom:1px solid var(--border); background:var(--surface-3); white-space:nowrap;
+  }
+  table.days td{padding:9px 13px; border-bottom:1px solid var(--border); font-size:14px; vertical-align:top}
+  table.days tr:last-child td{border-bottom:0}
+  table.days td.date{font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--muted); white-space:nowrap; font-variant-numeric:tabular-nums}
+  table.days tr.isnew td{background:color-mix(in srgb,var(--leaf-soft) 60%,transparent)}
+  .tag-new{
+    display:inline-block; font-family:"IBM Plex Mono",monospace; font-size:10px; letter-spacing:.06em;
+    text-transform:uppercase; color:var(--leaf); background:var(--leaf-soft);
+    border:1px solid color-mix(in srgb,var(--leaf) 35%,transparent); padding:2px 7px; border-radius:6px; white-space:nowrap;
+  }
+  .meal{display:block}
+  .meal b{font-family:"IBM Plex Mono",monospace; font-weight:500; font-size:10.5px; letter-spacing:.07em; text-transform:uppercase; color:var(--muted); margin-right:6px}
+
+  /* Mois / courses */
+  .months{display:flex; flex-direction:column; gap:22px}
+  .month{background:var(--surface); border:1px solid var(--border); border-radius:18px; box-shadow:var(--shadow); overflow:hidden; scroll-margin-top:92px}
+  .month-head{display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; padding:20px 26px 16px; border-bottom:1px solid var(--border)}
+  .month-head h3{font-size:1.5rem; letter-spacing:-.02em; text-transform:capitalize}
+  .month-head .rng{font-family:"IBM Plex Mono",monospace; font-size:12.5px; color:var(--muted)}
+  .month-head .cubes{margin-left:auto; font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--frost); background:var(--frost-soft); border:1px solid color-mix(in srgb,var(--frost) 30%,transparent); padding:5px 11px; border-radius:999px; white-space:nowrap}
+  .month-season{padding:13px 26px; background:var(--fruit-soft); border-bottom:1px solid color-mix(in srgb,var(--fruit) 25%,var(--border)); font-size:14px}
+  .month-season span.label{display:block; margin-bottom:3px; color:var(--fruit)}
+  .month-body{padding:20px 26px 24px; display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:24px}
+  .shop-group h4{font-size:.95rem; margin-bottom:9px; padding-bottom:6px; border-bottom:1px solid var(--border); display:flex; align-items:center; gap:8px}
+  .shop-group h4 .dot{width:8px;height:8px;border-radius:50%;flex:none}
+  .shop-group ul{list-style:none; margin:0; padding:0}
+  .shop-group li{display:flex; justify-content:space-between; gap:12px; font-size:14px; padding:3.5px 0; border-bottom:1px dotted var(--border)}
+  .shop-group li:last-child{border-bottom:0}
+  .shop-group li .q{font-family:"IBM Plex Mono",monospace; font-size:12.5px; color:var(--muted); white-space:nowrap; font-variant-numeric:tabular-nums}
+  .month-foot{padding:0 26px 22px}
+  .batch{display:flex; gap:11px; padding:13px 15px; border-radius:11px; background:var(--frost-soft); border:1px solid color-mix(in srgb,var(--frost) 25%,var(--border)); font-size:14px}
+  .batch .ic{flex:none; color:var(--frost); font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.06em; text-transform:uppercase; padding-top:3px}
+
+  section.sec{max-width:var(--maxw); margin:0 auto; padding:34px 22px 90px}
+  section.sec > h2{font-size:1.85rem; letter-spacing:-.022em; margin-bottom:8px}
+  section.sec > p.sub{color:var(--muted); max-width:66ch; margin:0 0 26px}
+  .cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(285px,1fr)); gap:20px}
+  .card{background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:22px 24px; box-shadow:var(--shadow)}
+  .card h3{font-size:1.1rem; margin-bottom:11px; display:flex; align-items:center; gap:9px}
+  .card h3 .dot{width:9px;height:9px;border-radius:50%;flex:none}
+  .card ul{margin:0; padding-left:1.1em}
+  .card li{margin-bottom:7px; font-size:14.5px}
+  .card.no{border-color:color-mix(in srgb,var(--warn) 45%,var(--border))}
+  .card.no h3{color:var(--warn)}
+  .card.cold{border-color:color-mix(in srgb,var(--frost) 40%,var(--border))}
+  .card.cold h3{color:var(--frost)}
+
+  .track-legend{display:flex; flex-wrap:wrap; gap:14px; margin-bottom:16px; font-size:12.5px; color:var(--muted); font-family:"IBM Plex Mono",monospace}
+  .track-legend span{display:inline-flex; align-items:center; gap:6px}
+  .swatch{width:13px;height:13px;border-radius:4px;border:1px solid var(--border);display:inline-block}
+  .track-grid{display:flex; flex-wrap:wrap; gap:8px}
+  .food{cursor:pointer; user-select:none; font-family:"Bricolage Grotesque",sans-serif; font-weight:500; font-size:13.5px; padding:6px 12px; border-radius:999px; border:1px solid var(--border); background:var(--surface); color:var(--muted); transition:transform .06s ease}
+  .food:hover{transform:translateY(-1px)}
+  .food[data-state="ok"]{background:var(--leaf-soft); color:var(--leaf); border-color:color-mix(in srgb,var(--leaf) 40%,transparent)}
+  .food[data-state="love"]{background:var(--fruit-soft); color:var(--fruit); border-color:color-mix(in srgb,var(--fruit) 45%,transparent); font-weight:600}
+  .food[data-state="react"]{background:var(--berry-soft); color:var(--berry); border-color:color-mix(in srgb,var(--berry) 40%,transparent)}
+  .food::before{content:"○ "; opacity:.6}
+  .food[data-state="ok"]::before{content:"● "}
+  .food[data-state="love"]::before{content:"♥ "}
+  .food[data-state="react"]::before{content:"▲ "}
+  .track-actions{margin-top:18px; display:flex; gap:12px; flex-wrap:wrap; align-items:center}
+  .track-lists{display:grid; grid-template-columns:repeat(auto-fit,minmax(245px,1fr)); gap:18px; margin-top:32px}
+  .tlist{border:1px solid var(--border); border-radius:15px; padding:18px 21px; background:var(--surface); box-shadow:var(--shadow)}
+  .tlist.empty{box-shadow:none; background:transparent}
+  .tlist h3{font-size:1.02rem; display:flex; align-items:center; gap:9px; margin-bottom:3px}
+  .tlist h3 .dot{width:9px;height:9px;border-radius:50%;flex:none}
+  .tlist h3 .cnt{margin-left:auto; font-family:"IBM Plex Mono",monospace; font-size:12px; font-weight:400; color:var(--muted); font-variant-numeric:tabular-nums}
+  .tlist p.hint{margin:0 0 13px; font-size:13px; line-height:1.45; color:var(--muted)}
+  .tlist ul{list-style:none; margin:0; padding:0}
+  .tlist li{font-size:14.5px; padding:5px 0; border-bottom:1px dotted var(--border)}
+  .tlist li:last-child{border-bottom:0}
+  .tlist .none{margin:0; font-size:13.5px; color:var(--muted); font-style:italic}
+  .btn{font-family:"IBM Plex Mono",monospace; font-size:12.5px; padding:8px 15px; border-radius:9px; border:1px solid var(--border); background:var(--surface-2); color:var(--ink); cursor:pointer}
+  .btn:hover{border-color:var(--leaf); color:var(--leaf)}
+
+  footer.foot{border-top:1px solid var(--border); padding:28px 22px 48px; text-align:center; color:var(--muted); font-size:13.5px}
+  footer.foot a{color:var(--muted)}
+
+  :focus-visible{outline:2px solid var(--leaf); outline-offset:2px; border-radius:4px}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto} *{transition:none !important}}
+
+  @media (max-width:880px){
+    .layout{grid-template-columns:1fr; gap:6px; padding-top:22px}
+    nav.rail{position:static; margin-bottom:8px}
+    nav.rail ol{flex-direction:row; flex-wrap:wrap; border-left:0; gap:6px}
+    nav.rail a{border:1px solid var(--border); border-radius:999px; margin:0; padding:5px 11px}
+    nav.rail a.active{border-color:var(--leaf)}
+    nav.rail a .n{display:inline; margin-right:5px}
+    .step{padding:20px 16px}
+    .month-head,.month-season,.month-body,.month-foot{padding-left:18px; padding-right:18px}
+  }
+
+  @media print{
+    :root{--bg:#fff;--surface:#fff;--surface-2:#fff;--surface-3:#f2f2f2;--ink:#111;--muted:#444;--border:#bbb;--shadow:none}
+    header.top,nav.rail,.icon-btn,.tabs,.track-actions,.hero .meta,.mini-print{display:none !important}
+    body.single-print .print-hide{display:none !important}
+    body.single-print .print-only-head{
+      display:block; margin:0 0 10px; padding-bottom:7px; border-bottom:1px solid #bbb;
+      font-family:"Bricolage Grotesque",sans-serif; font-size:12px; font-weight:600; color:#111;
+    }
+    body.single-print .print-only-head span{font-family:"IBM Plex Mono",monospace; font-weight:400; color:#444; margin-left:8px}
+    body.single-print details.week{border:0}
+    body.single-print .month{border:0}
+    .panel[hidden]{display:block !important}
+    body{font-size:10.5px; line-height:1.38}
+    .layout{display:block; padding:0}
+    .hero{padding:0 0 10px}
+    .hero h1{font-size:1.8rem}
+    .step,.card,.month,.food,details.week{break-inside:avoid; box-shadow:none}
+    .step{border:1px solid #bbb; padding:12px 14px; margin-bottom:10px}
+    .month{border:1px solid #bbb; margin-bottom:10px}
+    table.days{min-width:0}
+    table.days td,table.days th{padding:4px 7px; font-size:9.5px}
+    a{color:#111; text-decoration:none}
+    section.sec,.hero,.disclaimer{padding-left:0;padding-right:0}
+    section.sec{padding-top:14px; padding-bottom:14px}
+  }
+</style>
+
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">
+      <svg class="spoon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 8.5c0 2.5-1.6 4-3.4 4S5 11 5 8.5 6.8 3 8.6 3 12 6 12 8.5Z" fill="var(--leaf)"/>
+        <path d="M8.6 12.5 8 21" stroke="var(--leaf)" stroke-width="2.1" stroke-linecap="round"/>
+        <circle cx="17" cy="16" r="3" fill="var(--fruit)"/>
+      </svg>
+      Petites Cuillères
+    </div>
+    <div class="tabs" role="tablist">
+      <button role="tab" data-panel="calendrier" aria-selected="true">calendrier</button>
+      <button role="tab" data-panel="courses" aria-selected="false">courses &amp; congélation</button>
+      <button role="tab" data-panel="reperes" aria-selected="false">repères</button>
+      <button role="tab" data-panel="suivi" aria-selected="false">suivi</button>
+    </div>
+    <div class="top-spacer"></div>
+    <button class="icon-btn" id="themeBtn" type="button">thème: auto</button>
+    <button class="icon-btn" id="printBtn" type="button">imprimer</button>
+  </div>
+</header>
+
+<div class="hero">
+  <span class="kicker label">Plan de diversification &nbsp;·&nbsp; approche mixte &nbsp;·&nbsp; produits de saison</span>
+  <h1>Du 14 septembre 2026 au premier anniversaire, jour par jour.</h1>
+  <p class="lede">Un calendrier daté qui suit les saisons du marché : chaque journée détaillée repas par repas, les allergènes placés au bon moment, et une liste de courses par mois calculée pour cuisiner en une fois et congeler.</p>
+  <div class="meta">
+    <div><span class="label">Première cuillère</span><span class="v">lundi 14 septembre 2026</span></div>
+    <div><span class="label">Bébé a alors</span><span class="v">4 mois ½</span></div>
+    <div><span class="label">Le plan couvre</span><span class="v" id="metaDays">—</span></div>
+    <div><span class="label">Rythme</span><span class="v">celui de bébé, pas du calendrier</span></div>
+  </div>
+</div>
+
+<div class="disclaimer">
+  <strong>À lire :</strong> ce document est une aide à l'organisation, pas un avis médical. Les dates sont un fil conducteur, pas une obligation — si bébé n'est pas prêt, on décale tout d'une semaine sans rien changer à l'ordre. Parlez du démarrage, et surtout de l'introduction des allergènes s'il y a un terrain allergique familial (eczéma, asthme, allergie connue), avec votre pédiatre, votre médecin ou la PMI. En cas de réaction (plaques, gonflement, vomissements, gêne respiratoire) : arrêtez l'aliment et consultez ; signes respiratoires = appel du 15.
+</div>
+
+<!-- ============ CALENDRIER ============ -->
+<div class="panel" id="panel-calendrier">
+  <div class="layout">
+    <nav class="rail" aria-label="Étapes du plan"><ol id="railList"></ol></nav>
+    <main id="steps"></main>
+  </div>
+</div>
+
+<!-- ============ COURSES ============ -->
+<div class="panel" id="panel-courses" hidden>
+  <section class="sec">
+    <h2>Courses du mois &amp; congélation</h2>
+    <p class="sub">Chaque liste est calculée à partir du calendrier réel : on additionne ce que bébé mange sur le mois, on ajoute la perte à l'épluchage et à la cuisson, on arrondit au conditionnement du marché. Les quantités supposent que tout est cuisiné maison et congelé en portions.</p>
+    <div class="cards" style="margin-bottom:30px">
+      <div class="card cold">
+        <h3><span class="dot" style="background:var(--frost)"></span>La méthode en deux sessions</h3>
+        <ul>
+          <li><strong>Deux sessions de cuisine par mois</strong>, ~2 h chacune : chacune couvre deux semaines. Achetez la moitié de la liste avant chaque session, pour cuisiner des légumes vraiment frais.</li>
+          <li>Cuisson <strong>vapeur</strong> de préférence (garde les vitamines), puis mixage avec un peu d'eau de cuisson — <em>sauf</em> pour les légumes riches en nitrates, dont on jette l'eau.</li>
+          <li>Refroidir <strong>en moins de 2 h</strong> (bain d'eau froide), puis congeler <em>immédiatement</em>. Jamais de purée tiède qui traîne.</li>
+          <li>Matériel : cuit-vapeur, mixeur plongeant, <strong>4 bacs à glaçons silicone de 12 × 40 ml</strong>, sachets congélation, étiquettes.</li>
+        </ul>
+      </div>
+      <div class="card cold">
+        <h3><span class="dot" style="background:var(--frost)"></span>Combien de temps ça se garde</h3>
+        <ul>
+          <li>Purées de <strong>légumes et de fruits</strong> : 3 mois au congélateur à −18 °C.</li>
+          <li>Préparations avec <strong>viande, poisson ou œuf</strong> : 1 mois maximum. Congelez plutôt les légumes seuls et ajoutez la protéine fraîche au moment du repas.</li>
+          <li>Au réfrigérateur : 48 h pour une purée de légumes, 24 h si elle contient de la viande ou du poisson.</li>
+          <li>Étiquetez <strong>chaque sachet</strong> : contenu + date de préparation. Sans étiquette, tous les cubes orange se ressemblent en février.</li>
+        </ul>
+      </div>
+      <div class="card no">
+        <h3>⚠ Les règles à ne jamais enfreindre</h3>
+        <ul>
+          <li><strong>Jamais recongeler</strong> un aliment décongelé, même à peine réchauffé.</li>
+          <li>Décongeler <strong>au réfrigérateur</strong> la veille, ou directement à la casserole / au micro-ondes — jamais à température ambiante.</li>
+          <li>Réchauffer <strong>à cœur</strong> (bien chaud partout), puis laisser tiédir et vérifier la température sur le dos de la main.</li>
+          <li>Ce qui reste <strong>dans l'assiette</strong> se jette : la salive contamine. Ne resservez pas le reste au repas suivant.</li>
+          <li>Ne pas réchauffer deux fois un plat contenant des <strong>épinards, blettes, betterave, navet ou fenouil</strong> (nitrates). Une seule remise en température.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="months" id="months"></div>
+  </section>
+</div>
+
+<!-- ============ REPÈRES ============ -->
+<div class="panel" id="panel-reperes" hidden>
+  <section class="sec">
+    <h2>Repères transversaux</h2>
+    <p class="sub">Ces règles valent à toutes les étapes, quelle que soit la date. Dans le doute, on ralentit et on demande au médecin ou à la PMI.</p>
+    <div class="cards">
+      <div class="card">
+        <h3><span class="dot" style="background:var(--leaf)"></span>Le lait reste la base</h3>
+        <ul>
+          <li>Lait maternel à la demande, ou ≈ <strong>500 à 800 ml</strong> de lait infantile par jour la première année.</li>
+          <li>La diversification complète le lait, elle ne le remplace pas avant 1 an.</li>
+          <li>Lait de vache <em>comme boisson</em> : pas avant 12 mois (un peu dans une préparation cuite, c'est possible).</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="dot" style="background:var(--berry)"></span>Allergènes : tôt et régulièrement</h3>
+        <ul>
+          <li>On n'attend plus : œuf bien cuit, laitages, poisson, gluten, arachide et fruits à coque <strong>sous forme adaptée</strong> s'introduisent entre 4 et 6 mois. Dans ce plan : <strong>étapes 4 et 5, de fin octobre à mi-novembre</strong>.</li>
+          <li>Arachide et noix uniquement en <strong>purée fine très diluée</strong> ou en poudre — jamais entières ni en éclats (fausse route).</li>
+          <li>Une fois toléré, on <strong>maintient</strong> l'aliment ≈ 2 fois par semaine. Une tolérance ne se garde pas si on arrête.</li>
+          <li>Un allergène à la fois, le matin ou le midi, dans un aliment déjà connu, jamais un jour de vaccin ou de fièvre.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="dot" style="background:var(--fruit)"></span>Matières grasses &amp; assaisonnement</h3>
+        <ul>
+          <li>Dès que les légumes sont installés : <strong>1 c. à café d'huile crue</strong> (colza, noix, olive) ou une noisette de beurre, ajoutée <em>après</em> cuisson, dans chaque plat maison.</li>
+          <li><strong>Zéro sel ajouté</strong>, zéro sucre ajouté, pas de bouillon cube.</li>
+          <li>Varier les huiles ; alterner les sources de fer (viande rouge, boudin noir, légumes verts, légumineuses).</li>
+          <li>Herbes et épices douces bienvenues dès le début : basilic, thym, cumin, vanille, cannelle.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="dot" style="background:var(--leaf)"></span>Textures : ne pas traîner</h3>
+        <ul>
+          <li>Sept.–oct. : lisse et fluide, puis lisse plus épais.</li>
+          <li>Nov.–déc. : mouliné puis écrasé à la fourchette, petits grumeaux mous.</li>
+          <li>Fin déc. → mi-janv. : morceaux fondants à prendre à la main.</li>
+          <li>Fév. → avril : haché, « comme à la maison » en version non salée.</li>
+          <li>Passé 9–10 mois, un bébé habitué au lisse accepte beaucoup moins bien les morceaux. L'étape 8 est celle à ne pas repousser.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="dot" style="background:var(--frost)"></span>Nitrates : les légumes à décaler</h3>
+        <ul>
+          <li><strong>Épinard, blette, fenouil</strong> : pas avant 6 mois. <strong>Betterave, navet, céleri branche</strong> : plutôt vers 9 mois. C'est pour ça qu'ils arrivent tard dans ce plan.</li>
+          <li>Jamais deux de ces légumes le même jour.</li>
+          <li>Ne pas garder leur <strong>eau de cuisson</strong> pour mixer.</li>
+          <li>Refroidir vite, consommer sous 24 h ou congeler tout de suite ; une seule remise en température.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="dot" style="background:var(--leaf)"></span>Boisson &amp; quantités de protéines</h3>
+        <ul>
+          <li>Seule boisson utile : <strong>l'eau</strong>, au verre ou à la paille, aux repas. Pas de jus, pas de soda, pas de boisson végétale en remplacement du lait.</li>
+          <li>Viande / poisson / œuf : ≈ <strong>10 g/jour</strong> à 6 mois (2 c. à café ou ¼ d'œuf dur), ≈ <strong>20 g</strong> vers 9–12 mois. Pas plus : les reins sont immatures.</li>
+          <li>Poisson gras (sardine, maquereau, saumon) 1 à 2 fois par semaine à partir de 8–9 mois.</li>
+        </ul>
+      </div>
+      <div class="card no">
+        <h3>⚠ À éviter avant 1 an</h3>
+        <ul>
+          <li><strong>Miel</strong> (risque de botulisme infantile), y compris dans un gâteau maison.</li>
+          <li>Sel ajouté, sucre ajouté, édulcorants.</li>
+          <li>Lait de vache ou boisson végétale comme boisson principale.</li>
+          <li>Œufs, poisson, viande, lait <strong>crus</strong> ou peu cuits ; charcuterie (sauf jambon blanc) ; fromages au lait cru.</li>
+          <li>Aliments durs, ronds ou collants : fruits à coque entiers, raisin et tomate cerise non coupés en quatre, carotte et pomme crues en bâtonnets durs, pop-corn, bonbons, rondelles de saucisse.</li>
+          <li>Thé, café, boissons sucrées ; compléments non prescrits (sauf la vitamine D, elle, prescrite).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ SUIVI ============ -->
+<div class="panel" id="panel-suivi" hidden>
+  <section class="sec">
+    <h2>Suivi des aliments testés</h2>
+    <p class="sub">Chaque aliment nouveau du calendrier apparaît ici. Cliquez pour faire tourner son statut : à tester → toléré → coup de cœur → réaction. C'est enregistré dans ce navigateur, sur cet appareil — rien n'est envoyé nulle part. Pratique pour ne pas retester deux fois, pour savoir vers quoi se rabattre un soir de refus, et pour montrer la liste au médecin.</p>
+    <div class="track-legend">
+      <span><span class="swatch"></span> ○ à tester</span>
+      <span><span class="swatch" style="background:var(--leaf-soft);border-color:var(--leaf)"></span> ● testé &amp; toléré</span>
+      <span><span class="swatch" style="background:var(--fruit-soft);border-color:var(--fruit)"></span> ♥ coup de cœur</span>
+      <span><span class="swatch" style="background:var(--berry-soft);border-color:var(--berry)"></span> ▲ réaction / à revoir</span>
+    </div>
+    <div class="track-grid" id="trackGrid"></div>
+    <div class="track-actions">
+      <button class="btn" id="resetTrack" type="button">Tout remettre à zéro</button>
+      <span class="mono" style="font-size:12px;color:var(--muted)" id="trackCount"></span>
+    </div>
+    <div class="track-lists" id="trackLists"></div>
+  </section>
+</div>
+
+<footer class="foot">
+  <div>Petites Cuillères · aide à l'élaboration des repas de bébé · repères non contractuels</div>
+  <div style="margin-top:8px">
+    Sources : <a href="https://www.1000-premiers-jours.fr/fr/lalimentation-de-4-6-mois-le-debut-de-la-diversification">1000 premiers jours</a> ·
+    <a href="https://www.mpedia.fr/art-diversification-alimentaire/">mpedia.fr (AFPA)</a> ·
+    <a href="https://www.ameli.fr/assure/sante/themes/alimentation-0-3-ans/debut-diversification-alimentaire">ameli.fr</a> ·
+    <a href="https://www.projetfees.fr/nitrates-dans-les-legumes-est-ce-que-ca-pose-probleme-pour-mon-bebe/">Projet FEES (nitrates)</a>
+  </div>
+</footer>
+
+<script>
+"use strict";
+
+const START = new Date(2026, 8, 14); // lundi 14 septembre 2026
+const EPICERIE = new Set(["Riz","Semoule","Pâtes","Pâtes complètes","Quinoa","Boulgour","Lentilles corail","Lentilles","Pois chiches","Haricots blancs","Poudre d'amande","Purée d'arachide","Noisette en poudre"]);
+const FRAIS = new Set(["Yaourt nature","Petits-suisses"]);
+const FROMAGE = new Set(["Emmental","Fromage râpé","Comté"]);
+const VIANDE = new Set(["Poulet","Dinde","Bœuf","Jambon blanc","Cabillaud","Saumon","Sardine","Maquereau","Poisson blanc"]);
+
+// d: {l:déjeuner, s:dîner, li:[ingrédients légumes/féculents], f:goûter fruit, fi:[], p:protéine, pi:[], n:jours, nv:nouveauté}
+const STEPS = [
+{
+  num:"Étape 1", nbw:1, age:"4 mois ½", tpl:"A", g:{l:30,f:0,p:0},
+  title:"La toute première cuillère : un légume, à midi",
+  saison:"Mi-septembre : courgettes et carottes sont encore au sommet, avant que l'automne ne prenne la main. On commence par le plus doux et le plus digeste.",
+  repas:"1 découverte / jour, au déjeuner", lait:"≈ 700–800 ml/j — le lait fait encore tout le reste",
+  texture:"Velouté très lisse et fluide, tiède",
+  focus:"Un seul légume, 3 jours de suite, avant d'en essayer un autre. On propose avant le biberon, quand bébé est éveillé et de bonne humeur. Refus = on réessaie un autre jour, sans jamais forcer : il faut parfois 8 à 10 présentations pour qu'un goût soit accepté.",
+  quant:"Commencer à 1 c. à café le premier jour, monter à 2–3 c. à café (≈ 30 g) en fin de semaine.",
+  days:[
+    {l:"Carotte", li:["Carotte"], n:3, nv:"Carotte"},
+    {l:"Courgette (sans peau, sans pépins)", li:["Courgette"], n:3, nv:"Courgette"},
+    {l:"Carotte + courgette", li:["Carotte","Courgette"], n:1}
+  ]
+},
+{
+  num:"Étape 2", nbw:2, age:"presque 5 mois", tpl:"B", g:{l:55,f:45,p:0},
+  title:"Les fruits arrivent au goûter, et l'huile dans la purée",
+  saison:"Fin septembre : haricots verts, potiron qui démarre, dernières prunes et pêches, premières poires d'automne. Les fruits d'été finissants font des compotes très parfumées.",
+  repas:"2 découvertes / jour : légume au déjeuner, fruit au goûter", lait:"≈ 700 ml/j",
+  texture:"Lisse ; compote bien mixée, sans le moindre morceau",
+  focus:"Les fruits se donnent cuits et mixés, sauf la banane et la poire bien mûres, simplement écrasées. Dès que la purée de légumes passe bien, on ajoute 1 cuillère à café d'huile de colza crue dedans, après cuisson.",
+  quant:"Légume ≈ 55 g · fruit ≈ 45 g · 1 c. à café d'huile par jour.",
+  days:[
+    {l:"Courgette", li:["Courgette"], f:"Pomme", fi:["Pomme"], n:3, nv:"Pomme"},
+    {l:"Haricot vert", li:["Haricot vert"], f:"Pomme", fi:["Pomme"], n:3, nv:"Haricot vert"},
+    {l:"Carotte", li:["Carotte"], f:"Poire", fi:["Poire"], n:2, nv:"Poire"},
+    {l:"Potiron", li:["Potiron"], f:"Poire", fi:["Poire"], n:2, nv:"Potiron"},
+    {l:"Courgette", li:["Courgette"], f:"Banane écrasée", fi:["Banane"], n:2, nv:"Banane"},
+    {l:"Potiron + carotte", li:["Potiron","Carotte"], f:"Pêche cuite", fi:["Pêche"], n:2, nv:"Pêche"}
+  ]
+},
+{
+  num:"Étape 3", nbw:2, age:"5 mois ¼", tpl:"B", g:{l:110,f:60,p:0},
+  title:"Un féculent dans la purée, pour tenir jusqu'au repas suivant",
+  saison:"Octobre : les courges arrivent (potimarron, butternut), avec les panais, la patate douce, le raisin et les premiers coings.",
+  repas:"Déjeuner « légume + féculent », goûter fruit", lait:"≈ 600–700 ml/j",
+  texture:"Lisse, plus nourrissante et moins liquide",
+  focus:"Une petite proportion de féculent liée à la purée de légume : pomme de terre, patate douce, riz. Pas plus d'un tiers de l'assiette. Le lait reste proposé après chaque repas diversifié.",
+  quant:"Purée du déjeuner ≈ 110 g au total, dont un tiers de féculent au maximum · fruit ≈ 60 g.",
+  days:[
+    {l:"Carotte + pomme de terre", li:["Carotte","Pomme de terre"], f:"Pomme", fi:["Pomme"], n:3, nv:"Pomme de terre"},
+    {l:"Potimarron + pomme de terre", li:["Potimarron","Pomme de terre"], f:"Poire", fi:["Poire"], n:3, nv:"Potimarron"},
+    {l:"Haricot vert + riz", li:["Haricot vert","Riz"], f:"Pomme + coing", fi:["Pomme","Coing"], n:2, nv:"Riz"},
+    {l:"Patate douce", li:["Patate douce"], f:"Poire", fi:["Poire"], n:3, nv:"Patate douce"},
+    {l:"Courgette + riz", li:["Courgette","Riz"], f:"Pomme + raisin cuits", fi:["Pomme","Raisin"], n:3, nv:"Raisin"}
+  ]
+},
+{
+  num:"Étape 4", nbw:2, age:"5 mois ¾", tpl:"C", g:{l:125,f:70,p:10},
+  title:"Introduction précoce des allergènes majeurs",
+  saison:"Fin octobre : brocoli, chou-fleur, butternut, panais. Côté fruits, pommes et poires de garde, dernier raisin, premiers coings.",
+  repas:"Déjeuner + goûter diversifiés", lait:"≈ 600 ml/j",
+  texture:"Lisse ; l'allergène est délayé dans une purée ou une compote déjà bien acceptée",
+  focus:"C'est le moment clé du plan. Un allergène à la fois, le matin ou le midi, dans un aliment déjà connu, un jour où bébé va bien. On commence par une pointe de couteau, puis on augmente sur trois jours. Arachide et amande uniquement en purée fine ou en poudre, jamais en morceaux. Terrain allergique familial : en parler au médecin avant de commencer.",
+  quant:"Allergène : pointe de couteau le jour 1, puis ½ puis 1 cuillère à café. Purée ≈ 125 g · fruit ≈ 70 g.",
+  days:[
+    {l:"Butternut + semoule", li:["Butternut","Semoule"], f:"Pomme", fi:["Pomme"], n:3, nv:"Gluten (semoule de blé)"},
+    {l:"Carotte + pomme de terre", li:["Carotte","Pomme de terre"], f:"Poire + 1 c.c. de poudre d'amande", fi:["Poire","Poudre d'amande"], n:3, nv:"Amande (poudre fine)"},
+    {l:"Brocoli + pomme de terre", li:["Brocoli","Pomme de terre"], f:"Pomme", fi:["Pomme"], p:"¼ d'œuf dur écrasé dans la purée", pi:["Œuf"], n:3, nv:"Œuf (bien cuit)"},
+    {l:"Potimarron + semoule", li:["Potimarron","Semoule"], f:"Poire + pointe de purée d'arachide", fi:["Poire","Purée d'arachide"], n:3, nv:"Arachide (purée fine diluée)"},
+    {l:"Chou-fleur + pomme de terre", li:["Chou-fleur","Pomme de terre"], f:"Compote pomme-raisin", fi:["Pomme","Raisin"], n:2, nv:"Chou-fleur"}
+  ]
+},
+{
+  num:"Étape 5", nbw:2, age:"6 mois", tpl:"C", g:{l:140,f:80,p:10},
+  title:"Poisson, laitages, et une palette de légumes qui s'élargit",
+  saison:"Début novembre : poireau, fenouil, chou-fleur, courges de garde. Les premières clémentines arrivent sur les étals.",
+  repas:"Déjeuner + goûter bien installés", lait:"≈ 600 ml/j",
+  texture:"Lisse mais épaisse : on ne mixe plus à l'eau, on mixe à l'eau de cuisson",
+  focus:"Le poisson blanc entre en scène, en toute petite quantité — c'est encore un test d'allergène, pas une portion de protéines. Un yaourt nature un jour sur deux au goûter. La variété prime sur la quantité : viser une dizaine de légumes différents d'ici la fin de l'étape.",
+  quant:"Purée ≈ 140 g · fruit ≈ 80 g · poisson 1 c. à café (≈ 10 g) les jours concernés.",
+  days:[
+    {l:"Potimarron + pomme de terre", li:["Potimarron","Pomme de terre"], f:"Pomme", fi:["Pomme"], p:"Cabillaud mixé, 1 c. à café", pi:["Cabillaud"], n:3, nv:"Cabillaud"},
+    {l:"Poireau + pomme de terre", li:["Poireau","Pomme de terre"], f:"Poire", fi:["Poire"], n:3, nv:"Poireau"},
+    {l:"Carotte + riz", li:["Carotte","Riz"], f:"Pomme + coing", fi:["Pomme","Coing"], p:"¼ d'œuf dur", pi:["Œuf"], n:2, nv:"Coing"},
+    {l:"Chou-fleur + semoule", li:["Chou-fleur","Semoule"], f:"Compote pomme-poire", fi:["Pomme","Poire"], p:"Cabillaud, 1 c. à café", pi:["Cabillaud"], n:3},
+    {l:"Fenouil + pomme de terre", li:["Fenouil","Pomme de terre"], f:"Poire + poudre d'amande", fi:["Poire","Poudre d'amande"], n:3, nv:"Fenouil"}
+  ]
+},
+{
+  num:"Étape 6", nbw:3, age:"6 mois ½", tpl:"D", g:{l:155,f:90,p:10},
+  title:"Les protéines animales entrent au menu — 10 g par jour",
+  saison:"Fin novembre et début décembre : panais, topinambour, chou-fleur, courges de garde. Les clémentines et les kiwis sont là, les poires de saison sont excellentes.",
+  repas:"Matin lacté · déjeuner complet · goûter · dîner léger", lait:"≈ 500–600 ml/j",
+  texture:"Mouliné : la purée n'est plus parfaitement lisse, quelques micro-grumeaux sont bienvenus",
+  focus:"Une seule source de protéine par jour, à midi, ≈ 10 g — soit 2 cuillères à café de viande ou de poisson, ou ¼ d'œuf dur. On ne dépasse pas cette quantité. C'est aussi l'âge où l'épinard devient acceptable (nitrates), mais jamais deux légumes à nitrates le même jour.",
+  quant:"Légumes ≈ 155 g · protéine 10 g/jour · fruit ≈ 90 g · 1 c. à café d'huile.",
+  days:[
+    {l:"Potimarron + pomme de terre", li:["Potimarron","Pomme de terre"], f:"Pomme", fi:["Pomme"], p:"Poulet mixé, 10 g", pi:["Poulet"], n:3, nv:"Poulet"},
+    {l:"Poireau + pomme de terre", li:["Poireau","Pomme de terre"], f:"Poire", fi:["Poire"], p:"Poulet, 10 g", pi:["Poulet"], n:2},
+    {l:"Carotte + semoule", li:["Carotte","Semoule"], f:"Compote pomme-clémentine", fi:["Pomme","Clémentine"], p:"Bœuf haché, 10 g", pi:["Bœuf"], n:3, nv:"Bœuf"},
+    {l:"Panais + pomme de terre", li:["Panais","Pomme de terre"], f:"Kiwi écrasé", fi:["Kiwi"], p:"Bœuf, 10 g", pi:["Bœuf"], n:2, nv:"Panais et kiwi"},
+    {l:"Épinard + pomme de terre", li:["Épinard","Pomme de terre"], f:"Pomme", fi:["Pomme"], p:"Jambon blanc, 10 g", pi:["Jambon blanc"], n:3, nv:"Épinard (jeter l'eau de cuisson)"},
+    {l:"Butternut + riz", li:["Butternut","Riz"], f:"Poire", fi:["Poire"], p:"Saumon, 10 g", pi:["Saumon"], n:3, nv:"Saumon"},
+    {l:"Chou-fleur + pomme de terre", li:["Chou-fleur","Pomme de terre"], f:"Compote pomme-poire", fi:["Pomme","Poire"], p:"Dinde, 10 g", pi:["Dinde"], n:3, nv:"Dinde"},
+    {l:"Potimarron + lentilles corail", li:["Potimarron","Lentilles corail"], f:"Clémentine", fi:["Clémentine"], p:"Lentilles corail (protéine du jour)", pi:["Lentilles corail"], n:2, nv:"Lentilles corail"}
+  ]
+},
+{
+  num:"Étape 7", nbw:3, age:"7 mois ¼", tpl:"D", g:{l:165,f:95,p:10},
+  title:"Légumineuses, laitages, et les premiers grumeaux assumés",
+  saison:"Décembre : poireau, panais, endive, courges, chou. Pleine saison des clémentines, des oranges et des kiwis — la vitamine C de l'hiver.",
+  repas:"3 repas + goûter, la structure se stabilise", lait:"≈ 500 ml/j",
+  texture:"Écrasé à la fourchette ; purées avec de vrais petits morceaux mous",
+  focus:"On alterne protéines animales et légumineuses. Attention : les légumineuses seules n'apportent pas le fer d'une viande — associez-les à un légume riche en vitamine C. Proposez une croûte de pain à mâchouiller sous surveillance, c'est le meilleur entraînement à la mastication.",
+  quant:"Légumes ≈ 165 g · protéine 10 g · fruit ≈ 95 g · 1 laitage nature par jour.",
+  days:[
+    {l:"Poireau + pomme de terre", li:["Poireau","Pomme de terre"], f:"Poire + petits-suisses", fi:["Poire","Petits-suisses"], p:"Poulet, 10 g", pi:["Poulet"], n:3, nv:"Petits-suisses nature"},
+    {l:"Panais + quinoa", li:["Panais","Quinoa"], f:"Clémentine", fi:["Clémentine"], p:"Pois chiches écrasés", pi:["Pois chiches"], n:3, nv:"Pois chiches et quinoa"},
+    {l:"Courge + pomme de terre", li:["Courge","Pomme de terre"], f:"Kiwi", fi:["Kiwi"], p:"Bœuf, 10 g", pi:["Bœuf"], n:3},
+    {l:"Endive braisée + pomme de terre", li:["Endive","Pomme de terre"], f:"Pomme", fi:["Pomme"], p:"Saumon, 10 g", pi:["Saumon"], n:3, nv:"Endive (goût amer, à représenter)"},
+    {l:"Carotte + semoule", li:["Carotte","Semoule"], f:"Orange en compote", fi:["Orange"], p:"¼ d'œuf dur", pi:["Œuf"], n:3, nv:"Orange"},
+    {l:"Chou-fleur + haricots blancs", li:["Chou-fleur","Haricots blancs"], f:"Poire", fi:["Poire"], p:"Haricots blancs (protéine du jour)", pi:["Haricots blancs"], n:3, nv:"Haricots blancs"},
+    {l:"Poireau + panais", li:["Poireau","Panais"], f:"Compote pomme-clémentine", fi:["Pomme","Clémentine"], p:"Dinde, 10 g", pi:["Dinde"], n:3}
+  ]
+},
+{
+  num:"Étape 8", nbw:3, age:"8 mois", tpl:"E", g:{l:185,f:100,p:15},
+  title:"Les morceaux se prennent avec les doigts",
+  saison:"Fin décembre à mi-janvier : légumes racines, courges, brocoli, chou-fleur. Clémentines, kiwis et poires en abondance — parfaits en dés à saisir.",
+  repas:"3 repas + goûter", lait:"≈ 500 ml/j",
+  texture:"Écrasé, plus bâtonnets et dés très tendres : ils doivent s'écraser entre deux doigts",
+  focus:"L'étape à ne pas repousser. On laisse bébé porter les aliments à la bouche tout seul, en plus de la cuillère. Toujours assis bien droit, jamais sans surveillance, jamais dans la voiture ou la poussette. Formes sûres : bâtonnets de la taille d'un doigt d'adulte, ou morceaux assez gros pour ne pas être avalés d'un coup. Raisin et tomate cerise : coupés en quatre, systématiquement.",
+  quant:"≈ 185 g au déjeuner, cuillère et doigts confondus · protéine 15 g · fruit ≈ 100 g.",
+  days:[
+    {l:"Bâtonnets de courgette vapeur + purée de carotte", li:["Courgette","Carotte"], f:"Banane en tronçons", fi:["Banane"], p:"Poisson émietté sans arêtes, 15 g", pi:["Cabillaud"], n:3, nv:"Les morceaux à la main"},
+    {l:"Bâtonnets de carotte + pomme de terre écrasée", li:["Carotte","Pomme de terre"], f:"Poire mûre en dés", fi:["Poire"], p:"Poulet effiloché, 15 g", pi:["Poulet"], n:3, nv:"Bâtonnets de carotte bien cuits"},
+    {l:"Bouquets de brocoli + pâtes bien cuites", li:["Brocoli","Pâtes"], f:"Clémentine en quartiers", fi:["Clémentine"], p:"Omelette en lamelles", pi:["Œuf"], n:3, nv:"Pâtes et omelette"},
+    {l:"Dés de potimarron + semoule", li:["Potimarron","Semoule"], f:"Avocat en dés", fi:["Avocat"], p:"Bœuf haché, 15 g", pi:["Bœuf"], n:3, nv:"Avocat"},
+    {l:"Panais rôti fondant + pomme de terre", li:["Panais","Pomme de terre"], f:"Kiwi en dés", fi:["Kiwi"], p:"Saumon émietté, 15 g", pi:["Saumon"], n:3},
+    {l:"Chou-fleur vapeur + pâtes", li:["Chou-fleur","Pâtes"], f:"Poire en dés", fi:["Poire"], p:"Pois chiches écrasés", pi:["Pois chiches"], n:3},
+    {l:"Poireau fondant + riz", li:["Poireau","Riz"], f:"Compote + morceaux de pomme cuite", fi:["Pomme"], p:"Dinde, 15 g", pi:["Dinde"], n:3}
+  ]
+},
+{
+  num:"Étape 9", nbw:3, age:"8 mois ¾", tpl:"F", g:{l:195,f:105,p:18},
+  title:"Quatre repas structurés, un peu de protéine aussi le soir",
+  saison:"Fin janvier et début février : poireau, panais, céleri-rave, endive, chou, courges de garde. Oranges, clémentines et kiwis au meilleur de leur forme.",
+  repas:"Matin lacté · déjeuner complet · goûter · dîner", lait:"≈ 500 ml/j, matin et soir surtout",
+  texture:"Écrasé grossier, petits morceaux mous à tous les repas",
+  focus:"Le dîner devient un vrai repas. Le total viande + poisson + œuf de la journée reste sous 20 g. On introduit les fromages au lait pasteurisé, râpés sur les légumes. L'eau est proposée au verre à chaque repas — c'est aussi l'apprentissage du verre qui compte, pas seulement la boisson.",
+  quant:"Légumes ≈ 195 g sur la journée · protéine 18 g · fruit ≈ 105 g · 2 produits laitiers en plus du lait.",
+  days:[
+    {l:"Carotte + pomme de terre", s:"Soupe de poireau + un peu d'emmental râpé", li:["Carotte","Pomme de terre","Poireau","Emmental"], f:"Orange en quartiers", fi:["Orange"], p:"Poulet, 18 g", pi:["Poulet"], n:3, nv:"Emmental râpé"},
+    {l:"Courge + boulgour", s:"Purée de panais", li:["Courge","Boulgour","Panais"], f:"Kiwi", fi:["Kiwi"], p:"Bœuf, 18 g", pi:["Bœuf"], n:3, nv:"Boulgour"},
+    {l:"Chou-fleur + pâtes", s:"Soupe de carotte", li:["Chou-fleur","Pâtes","Carotte"], f:"Pomme râpée", fi:["Pomme"], p:"Cabillaud, 18 g", pi:["Cabillaud"], n:3},
+    {l:"Endive braisée + pomme de terre", s:"Purée de courge", li:["Endive","Pomme de terre","Courge"], f:"Clémentine", fi:["Clémentine"], p:"½ œuf dur", pi:["Œuf"], n:3},
+    {l:"Poireau + riz", s:"Purée de butternut", li:["Poireau","Riz","Butternut"], f:"Poire", fi:["Poire"], p:"Jambon blanc, 18 g", pi:["Jambon blanc"], n:3},
+    {l:"Céleri-rave + pomme de terre", s:"Soupe de légumes", li:["Céleri-rave","Pomme de terre"], f:"Orange", fi:["Orange"], p:"Saumon, 18 g", pi:["Saumon"], n:3, nv:"Céleri-rave"},
+    {l:"Panais + semoule", s:"Chou-fleur mouliné", li:["Panais","Semoule","Chou-fleur"], f:"Compote pomme-kiwi", fi:["Pomme","Kiwi"], p:"Lentilles corail", pi:["Lentilles corail"], n:3}
+  ]
+},
+{
+  num:"Étape 10", nbw:3, age:"9 mois ⅓", tpl:"F", g:{l:205,f:110,p:20},
+  title:"Betterave, navet, poisson gras : la palette au complet",
+  saison:"Février : c'est la pleine saison de la betterave, du navet, du topinambour et des choux. Oranges et kiwis pour la vitamine C.",
+  repas:"4 repas quasi « comme les grands »", lait:"≈ 500 ml/j",
+  texture:"Petits morceaux mous, aliments hachés ; on mixe de moins en moins",
+  focus:"À 9 mois, les légumes riches en nitrates qu'on avait écartés deviennent acceptables : betterave, navet, topinambour. Toujours un seul par jour, et jamais réchauffé deux fois. Poisson gras une à deux fois par semaine pour les oméga-3. Laissez bébé s'entraîner à la cuillère : une pour lui, une pour vous.",
+  quant:"Légumes ≈ 205 g sur la journée · protéine 20 g · fruit ≈ 110 g · 500 ml de lait minimum.",
+  days:[
+    {l:"Betterave + pomme de terre", s:"Soupe de poireau", li:["Betterave","Pomme de terre","Poireau"], f:"Orange", fi:["Orange"], p:"Bœuf, 20 g", pi:["Bœuf"], n:3, nv:"Betterave (9 mois, nitrates)"},
+    {l:"Navet + carotte", s:"Purée de courge", li:["Navet","Carotte","Courge"], f:"Kiwi", fi:["Kiwi"], p:"Poulet, 20 g", pi:["Poulet"], n:3, nv:"Navet"},
+    {l:"Topinambour + pomme de terre", s:"Soupe de légumes", li:["Topinambour","Pomme de terre"], f:"Pomme", fi:["Pomme"], p:"Sardine écrasée sans arêtes, 20 g", pi:["Sardine"], n:3, nv:"Topinambour et sardine"},
+    {l:"Chou vert fondant + riz", s:"Purée de carotte", li:["Chou vert","Riz","Carotte"], f:"Clémentine", fi:["Clémentine"], p:"Œuf entier bien cuit", pi:["Œuf"], n:3, nv:"Chou vert"},
+    {l:"Poireau + pâtes", s:"Purée de panais", li:["Poireau","Pâtes","Panais"], f:"Poire", fi:["Poire"], p:"Maquereau, 20 g", pi:["Maquereau"], n:3, nv:"Maquereau"},
+    {l:"Épinard + pomme de terre", s:"Soupe de légumes racines", li:["Épinard","Pomme de terre","Carotte"], f:"Orange", fi:["Orange"], p:"Bœuf, 20 g", pi:["Bœuf"], n:3},
+    {l:"Courge + quinoa", s:"Chou-fleur mouliné", li:["Courge","Quinoa","Chou-fleur"], f:"Compote pomme-poire", fi:["Pomme","Poire"], p:"Pois chiches", pi:["Pois chiches"], n:3}
+  ]
+},
+{
+  num:"Étape 11", nbw:3, age:"10 mois", tpl:"F", g:{l:215,f:110,p:20},
+  title:"On cuisine pour tout le monde, et on prélève avant de saler",
+  saison:"Mars : derniers légumes d'hiver, retour des épinards frais, des blettes et des radis. La rhubarbe pointe en fin de mois.",
+  repas:"4 repas ; menus familiaux adaptés", lait:"≈ 500 ml/j",
+  texture:"Haché, petits morceaux ; textures mélangées dans l'assiette",
+  focus:"Le vrai basculement : on ne cuisine plus « pour bébé », on cuisine pour la famille et on prélève sa part avant de saler. Les repas se prennent à table, tous ensemble — à cet âge, l'imitation fait plus pour l'appétit que n'importe quelle purée. Miel, sel et sucre ajoutés restent écartés jusqu'à l'anniversaire.",
+  quant:"Légumes ≈ 215 g sur la journée · protéine 20 g · fruit ≈ 110 g.",
+  days:[
+    {l:"Hachis parmentier maison, prélevé avant salage", s:"Soupe de légumes", li:["Pomme de terre","Carotte"], f:"Orange", fi:["Orange"], p:"Bœuf haché, 20 g", pi:["Bœuf"], n:3, nv:"Plat familial complet"},
+    {l:"Gratin de chou-fleur", s:"Soupe de poireau", li:["Chou-fleur","Poireau","Fromage râpé"], f:"Kiwi", fi:["Kiwi"], p:"Fromage râpé et béchamel", pi:["Fromage râpé"], n:3, nv:"Gratin (texture fondante)"},
+    {l:"Curry très doux carotte-lentilles + riz", s:"Purée de courge", li:["Carotte","Riz","Courge"], f:"Pomme", fi:["Pomme"], p:"Lentilles", pi:["Lentilles"], n:3, nv:"Épices douces (cumin, curcuma)"},
+    {l:"Blettes + pomme de terre", s:"Soupe de carotte", li:["Blette","Pomme de terre","Carotte"], f:"Poire", fi:["Poire"], p:"Poulet, 20 g", pi:["Poulet"], n:3, nv:"Blette (nitrates, une seule fois/jour)"},
+    {l:"Poêlée de légumes racines + pâtes complètes", s:"Purée de panais", li:["Carotte","Panais","Pâtes complètes"], f:"Clémentine", fi:["Clémentine"], p:"Saumon, 20 g", pi:["Saumon"], n:3, nv:"Pâtes complètes"},
+    {l:"Betterave cuite râpée + boulgour", s:"Soupe de poireau", li:["Betterave","Boulgour","Poireau"], f:"Kiwi", fi:["Kiwi"], p:"Œuf entier", pi:["Œuf"], n:3},
+    {l:"Radis fondants + carotte + riz", s:"Soupe de légumes", li:["Radis","Carotte","Riz"], f:"Compote pomme-rhubarbe", fi:["Pomme","Rhubarbe"], p:"Bœuf, 20 g", pi:["Bœuf"], n:3, nv:"Rhubarbe (toujours cuite, adoucie à la pomme)"}
+  ]
+},
+{
+  num:"Étape 12", nbw:3, age:"10 mois ¾ → 12 mois", tpl:"F", g:{l:225,f:120,p:22},
+  title:"Le printemps, et la bascule vers l'alimentation de la famille",
+  saison:"Fin mars et avril : asperges, petits pois frais, carottes et navets nouveaux, épinards, artichaut. La rhubarbe, puis les premières fraises fin avril — parfaites pour le premier anniversaire.",
+  repas:"4 repas, portions d'enfant", lait:"≈ 500 ml/j ; à 12 mois, le lait de vache entier devient possible",
+  texture:"Morceaux normaux tendres ; bébé mange presque tout",
+  focus:"Les trois semaines ci-dessous se répètent jusqu'au premier anniversaire, en suivant l'arrivage. Vers 1 an, le lait de vache entier peut remplacer le lait infantile — garder un lait de croissance jusqu'à 3 ans reste un plus pour le fer. Le miel attend l'anniversaire. La vigilance sur les aliments à risque de fausse route, elle, continue jusqu'à 4–5 ans.",
+  quant:"Légumes ≈ 225 g sur la journée · protéine 20–25 g · fruit ≈ 120 g · portions ≈ la moitié de celles d'un adulte.",
+  days:[
+    {l:"Asperges vertes fondantes + pomme de terre", s:"Soupe de légumes", li:["Asperge","Pomme de terre"], f:"Kiwi", fi:["Kiwi"], p:"Œuf entier", pi:["Œuf"], n:3, nv:"Asperge"},
+    {l:"Petits pois + carotte nouvelle + riz", s:"Purée de courgette", li:["Petits pois","Carotte","Riz","Courgette"], f:"Compote pomme-rhubarbe", fi:["Pomme","Rhubarbe"], p:"Poulet, 22 g", pi:["Poulet"], n:3, nv:"Petits pois frais"},
+    {l:"Épinards frais + pomme de terre", s:"Soupe de carotte", li:["Épinard","Pomme de terre","Carotte"], f:"Pomme", fi:["Pomme"], p:"Cabillaud, 22 g", pi:["Cabillaud"], n:3},
+    {l:"Navet nouveau + blette + boulgour", s:"Purée de petits pois", li:["Navet","Blette","Boulgour","Petits pois"], f:"Kiwi", fi:["Kiwi"], p:"Bœuf, 22 g", pi:["Bœuf"], n:3},
+    {l:"Cœurs d'artichaut fondants + pâtes", s:"Soupe de légumes verts", li:["Artichaut","Pâtes","Courgette"], f:"Poire", fi:["Poire"], p:"Jambon blanc + fromage", pi:["Jambon blanc"], n:3, nv:"Artichaut"},
+    {l:"Radis + carotte + lentilles", s:"Purée de courgette", li:["Radis","Carotte","Lentilles","Courgette"], f:"Fraise écrasée", fi:["Fraise"], p:"Lentilles", pi:["Lentilles"], n:3, nv:"Fraise (fin avril)"},
+    {l:"Le plat familial du jour, prélevé avant salage", s:"Soupe ou légumes du repas", li:["Carotte","Pomme de terre"], f:"Fruit frais de saison", fi:["Pomme"], p:"Selon le plat, 22 g", pi:["Poulet"], n:3}
+  ]
+}
+];
+
+const SAISON_MOIS = {
+  8:{l:"Courgette, tomate, haricot vert, carotte, poivron, aubergine",f:"Pêche, prune, raisin, figue, pomme, poire"},
+  9:{l:"Courgette, haricot vert, carotte, poireau, potiron, brocoli, fenouil, épinard",f:"Pomme, poire, prune, raisin, pêche, figue"},
+  10:{l:"Potimarron, butternut, panais, patate douce, carotte, brocoli, chou-fleur, poireau",f:"Pomme, poire, raisin, coing, châtaigne"},
+  11:{l:"Potimarron, panais, poireau, chou-fleur, carotte, épinard, topinambour, endive",f:"Clémentine, kiwi, poire, pomme, orange en fin de mois"},
+  0:{l:"Poireau, carotte, panais, chou, endive, courge, céleri-rave, topinambour",f:"Orange, clémentine, kiwi, pomme, poire"},
+  1:{l:"Poireau, carotte, panais, chou, endive, betterave, navet, topinambour",f:"Orange, kiwi, pomme, poire, dernières clémentines"},
+  2:{l:"Poireau, carotte, épinard, blette, radis, chou, betterave, premiers petits pois",f:"Pomme, kiwi, orange, rhubarbe en fin de mois"},
+  3:{l:"Asperge, petits pois, épinard, radis, carotte nouvelle, navet nouveau, blette, artichaut",f:"Rhubarbe, fraise en fin de mois, pomme, kiwi"}
+};
+SAISON_MOIS[12-1] = {l:"Poireau, carotte, panais, courge, endive, chou de Bruxelles, céleri-rave",f:"Clémentine, orange, kiwi, poire, pomme"};
+
+/* ---------- Génération du calendrier ---------- */
+const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmtDay = d => d.toLocaleDateString('fr-FR',{weekday:'short',day:'2-digit',month:'short'});
+const fmtShort = d => d.toLocaleDateString('fr-FR',{day:'numeric',month:'short'});
+const addDays = (d,n) => { const x=new Date(d); x.setDate(x.getDate()+n); return x; };
+
+let cursor = new Date(START);
+STEPS.forEach(step=>{
+  step.start = new Date(cursor);
+  step.cal = [];
+  const total = step.nbw*7;
+  let i = 0;
+  step.days.forEach(spec=>{
+    for(let k=0;k<spec.n && i<total;k++,i++){
+      step.cal.push({date:addDays(step.start,i), spec, first:k===0});
+    }
+  });
+  while(i<total){ // sécurité : on complète en bouclant
+    const spec = step.days[i % step.days.length];
+    step.cal.push({date:addDays(step.start,i), spec, first:false}); i++;
+  }
+  step.end = addDays(step.start, total-1);
+  cursor = addDays(step.end, 1);
+});
+const LAST = STEPS[STEPS.length-1].end;
+
+/* ---------- Repas ---------- */
+function meals(step, spec){
+  const g = step.g, out = [];
+  const L = spec.l, F = spec.f, P = spec.p, S = spec.s;
+  switch(step.tpl){
+    case 'A':
+      out.push(["Réveil","Lait (tétée ou biberon), comme d'habitude"]);
+      out.push(["Déjeuner",`Purée de ${lower(L)}, très lisse — ${g.l} g — proposée avant le lait, puis lait habituel`]);
+      out.push(["Goûter","Lait"]);
+      out.push(["Soir","Lait"]);
+      break;
+    case 'B':
+      out.push(["Réveil","Lait"]);
+      out.push(["Déjeuner",`Purée de ${lower(L)} — ${g.l} g — + 1 c. à café d'huile de colza crue, puis lait`]);
+      out.push(["Goûter",`${F} mixé — ${g.f} g — puis lait`]);
+      out.push(["Soir","Lait"]);
+      break;
+    case 'C':
+      out.push(["Réveil","Lait"]);
+      out.push(["Déjeuner",`Purée de ${lower(L)} — ${g.l} g — + huile${P?` + ${lower(P)}`:''}`]);
+      out.push(["Goûter",`${F} — ${g.f} g — puis lait`]);
+      out.push(["Soir","Lait"]);
+      break;
+    case 'D':
+      out.push(["Matin","Lait (tétée ou biberon)"]);
+      out.push(["Déjeuner",`${L} — ${g.l} g — + 1 c. à café d'huile${P?` + ${lower(P)}`:''}`]);
+      out.push(["Goûter",`${F} — ${g.f} g — + laitage nature, puis lait`]);
+      out.push(["Dîner","Purée de légumes légère (reste du midi), puis lait"]);
+      break;
+    case 'E':
+      out.push(["Matin","Lait, éventuellement avec une croûte de pain à mâchouiller"]);
+      out.push(["Déjeuner",`${L} — ${g.l} g — à la cuillère ET à la main${P?` + ${lower(P)}`:''} + huile`]);
+      out.push(["Goûter",`${F} — ${g.f} g — + laitage nature, puis lait`]);
+      out.push(["Dîner","Légumes écrasés + un peu de féculent, puis lait"]);
+      break;
+    case 'F':
+      out.push(["Matin","Lait + pain ou céréales infantiles"]);
+      out.push(["Déjeuner",`${L}${P?` + ${lower(P)}`:''} + 1 c. à café d'huile ; eau au verre`]);
+      out.push(["Goûter",`${F} — ${g.f} g — + laitage ou fromage + pain`]);
+      out.push(["Dîner",`${S||'Légumes + féculent'}, puis lait`]);
+      break;
+  }
+  return out;
+}
+const lower = s => s ? s.charAt(0).toLowerCase()+s.slice(1) : s;
+
+/* ---------- Rendu du calendrier ---------- */
+const railList = document.getElementById('railList');
+const stepsEl = document.getElementById('steps');
+
+STEPS.forEach((s,si)=>{
+  const id='etape-'+(si+1);
+  railList.insertAdjacentHTML('beforeend',
+    `<li><a href="#${id}" data-target="${id}"><span class="n">${fmtShort(s.start)} → ${fmtShort(s.end)}</span>${esc(s.title.split(/[:,—]/)[0].trim())}</a></li>`);
+
+  let weeksHtml='';
+  for(let w=0; w<s.nbw; w++){
+    const slice = s.cal.slice(w*7,(w+1)*7);
+    const rows = slice.map(d=>{
+      const m = meals(s,d.spec);
+      const nv = d.first && d.spec.nv ? `<span class="tag-new">nouveau · ${esc(d.spec.nv)}</span>` : '';
+      const body = m.map(x=>`<span class="meal"><b>${esc(x[0])}</b>${esc(x[1])}</span>`).join('');
+      return `<tr class="${d.first&&d.spec.nv?'isnew':''}">
+        <td class="date">${esc(fmtDay(d.date))}</td>
+        <td>${nv}</td>
+        <td>${body}</td></tr>`;
+    }).join('');
+    weeksHtml += `<details class="week" ${w===0?'open':''}>
+      <summary><strong>Semaine ${w+1}</strong> · ${esc(fmtShort(slice[0].date))} → ${esc(fmtShort(slice[slice.length-1].date))}<button class="mini-print" type="button" data-print="week" data-head="${esc(s.num)} — ${esc(s.title)}" title="Imprimer cette semaine seule">imprimer</button></summary>
+      <div class="dayscroll"><table class="days">
+        <thead><tr><th>Jour</th><th>Nouveauté</th><th>Les repas</th></tr></thead>
+        <tbody>${rows}</tbody></table></div></details>`;
+  }
+
+  stepsEl.insertAdjacentHTML('beforeend',`
+    <article class="step" id="${id}">
+      <div class="step-head">
+        <span class="step-num">${esc(s.num)} · ${esc(fmtShort(s.start))} → ${esc(fmtShort(s.end))}</span>
+        <h2>${esc(s.title)}</h2>
+        <span class="step-age">${esc(s.age)}</span>
+      </div>
+      <div class="season-band"><span class="ic">De saison</span><span>${esc(s.saison)}</span></div>
+      <div class="step-grid">
+        <div class="field"><span class="label">Structure des repas</span><p>${esc(s.repas)}</p></div>
+        <div class="field"><span class="label">Lait</span><p>${esc(s.lait)}</p></div>
+        <div class="field"><span class="label">Texture</span><p>${esc(s.texture)}</p></div>
+      </div>
+      <div class="callout q"><span class="ic">Le point clé</span><span>${esc(s.focus)}</span></div>
+      <div class="callout a"><span class="ic">Quantités</span><span>${esc(s.quant)}</span></div>
+      <div style="margin-top:18px"><span class="label">Le détail, jour par jour</span>${weeksHtml}</div>
+    </article>`);
+});
+
+document.getElementById('metaDays').textContent =
+  `${STEPS.reduce((a,s)=>a+s.nbw*7,0)} jours détaillés`;
+
+/* ---------- Agrégation mensuelle ---------- */
+const monthsMap = new Map();
+STEPS.forEach(s=>{
+  s.cal.forEach(d=>{
+    const key = d.date.getFullYear()+'-'+String(d.date.getMonth()).padStart(2,'0');
+    if(!monthsMap.has(key)) monthsMap.set(key,{date:new Date(d.date), items:{}, days:0, legG:0, fruG:0});
+    const M = monthsMap.get(key);
+    M.days++;
+    const add=(name,gr,cat)=>{ const k=name; if(!M.items[k]) M.items[k]={g:0,cat}; M.items[k].g+=gr; };
+    const li=d.spec.li||[], fi=d.spec.fi||[], pi=d.spec.pi||[];
+    const catOf=(n,fallback)=> n==='Œuf' ? 'oeuf'
+      : EPICERIE.has(n) ? 'epicerie'
+      : FROMAGE.has(n) ? 'fromage'
+      : FRAIS.has(n) ? 'frais' : fallback;
+    if(li.length){ const per=s.g.l/li.length; li.forEach(n=>{ const c=catOf(n,'legume'); add(n,per,c); if(c==='legume') M.legG+=per; }); }
+    if(fi.length){ const per=s.g.f/fi.length; fi.forEach(n=>{ const c=catOf(n,'fruit'); add(n,per,c); if(c==='fruit') M.fruG+=per; }); }
+    if(pi.length && s.g.p){ const per=s.g.p/pi.length; pi.forEach(n=>add(n,per,catOf(n,'proteine'))); }
+  });
+});
+
+// fusionne un mois trop court dans le suivant
+const monthList=[...monthsMap.entries()].sort((a,b)=>a[0]<b[0]?-1:1);
+for(let i=0;i<monthList.length-1;i++){
+  if(monthList[i][1].days<5){
+    const cur=monthList[i][1], nxt=monthList[i+1][1];
+    nxt.days+=cur.days; nxt.legG+=cur.legG; nxt.fruG+=cur.fruG; nxt.mergedFrom=cur.date;
+    for(const [k,v] of Object.entries(cur.items)){
+      if(!nxt.items[k]) nxt.items[k]={g:0,cat:v.cat};
+      nxt.items[k].g+=v.g;
+    }
+    monthList.splice(i,1); i--;
+  }
+}
+
+const ceilTo=(v,step)=>Math.ceil(v/step)*step;
+function qty(name,it){
+  if(it.cat==='oeuf'){ return `${Math.max(2,Math.ceil(it.g/12))} œufs`; }
+  if(it.cat==='epicerie'){ return `${ceilTo(it.g/3,50)} g (poids sec)`; }
+  if(it.cat==='fromage'){ return `${ceilTo(it.g*1.2,50)} g`; }
+  if(it.cat==='frais'){ return `${Math.max(1,Math.ceil(it.g/50))} pots`; }
+  if(it.cat==='proteine'){ return `${ceilTo(it.g*1.1,50)} g`; }
+  const raw = it.g*1.35;
+  return raw>=1000 ? `${(ceilTo(raw,100)/1000).toFixed(1).replace('.',',')} kg` : `${ceilTo(raw,100)} g`;
+}
+const GROUPS=[
+  {cat:'legume', t:'Légumes & féculents frais', c:'var(--leaf)'},
+  {cat:'fruit',  t:'Fruits',                    c:'var(--fruit)'},
+  {cat:'proteine',t:'Viandes & poissons',       c:'var(--berry)'},
+  {cat:'oeuf',   t:'Œufs',                      c:'var(--berry)'},
+  {cat:'epicerie',t:'Épicerie sèche',           c:'var(--muted)'},
+  {cat:'fromage',t:'Fromages (pasteurisés)',    c:'var(--frost)'},
+  {cat:'frais',  t:'Crèmerie',                  c:'var(--frost)'}
+];
+
+const monthsEl=document.getElementById('months');
+monthList.forEach(([key,M],mi)=>{
+  const label = M.date.toLocaleDateString('fr-FR',{month:'long',year:'numeric'});
+  const sais = SAISON_MOIS[M.date.getMonth()] || {l:'—',f:'—'};
+  const cubesL = Math.round(M.legG/40), cubesF = Math.round(M.fruG/40);
+
+  const groups = GROUPS.map(G=>{
+    const rows = Object.entries(M.items).filter(([,v])=>v.cat===G.cat)
+      .sort((a,b)=>b[1].g-a[1].g)
+      .map(([n,v])=>`<li><span>${esc(n)}</span><span class="q">${esc(qty(n,v))}</span></li>`).join('');
+    if(!rows) return '';
+    return `<div class="shop-group"><h4><span class="dot" style="background:${G.c}"></span>${G.t}</h4><ul>${rows}</ul></div>`;
+  }).join('');
+
+  const merged = M.mergedFrom ? ` <span class="rng">(inclut la fin ${M.mergedFrom.toLocaleDateString('fr-FR',{month:'long'})})</span>` : '';
+
+  monthsEl.insertAdjacentHTML('beforeend',`
+    <article class="month" id="mois-${mi}">
+      <div class="month-head">
+        <h3>${esc(label)}</h3>
+        <span class="rng num">${M.days} jours de repas</span>${merged}
+        <span class="cubes num">≈ ${cubesL} cubes légumes · ${cubesF} cubes fruits</span>
+        <button class="mini-print" type="button" data-print="month" data-head="Courses &amp; congélation" title="Imprimer ce mois seul">imprimer</button>
+      </div>
+      <div class="month-season">
+        <span class="label">Sur l'étal ce mois-ci</span>
+        <strong>Légumes</strong> ${esc(sais.l)}. &nbsp;<strong>Fruits</strong> ${esc(sais.f)}.
+      </div>
+      <div class="month-body">${groups}</div>
+      <div class="month-foot">
+        <div class="batch"><span class="ic">Batch</span><span>Deux sessions, autour du ${esc(M.date.toLocaleDateString('fr-FR',{day:'numeric',month:'long'}))} et du ${esc(addDays(M.date,Math.floor(M.days/2)).toLocaleDateString('fr-FR',{day:'numeric',month:'long'}))} : achetez la moitié de la liste avant chacune. Prévoyez <strong>${cubesL+cubesF} portions de 40 g</strong> au total, soit ${Math.ceil((cubesL+cubesF)/12)} bacs à glaçons remplis puis transvasés en sachets étiquetés.</span></div>
+      </div>
+    </article>`);
+});
+
+/* ---------- Scrollspy ---------- */
+const links=[...railList.querySelectorAll('a')];
+const spy=new IntersectionObserver(es=>{es.forEach(e=>{
+  if(e.isIntersecting) links.forEach(l=>l.classList.toggle('active', l.dataset.target===e.target.id));
+})},{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('.step').forEach(s=>spy.observe(s));
+
+/* ---------- Suivi ---------- */
+const FOODS=[...new Set(STEPS.flatMap(s=>s.days.filter(d=>d.nv).map(d=>d.nv)))];
+const KEY='petites-cuilleres-suivi-v2';
+let state={}; try{ state=JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){ state={}; }
+const order=['todo','ok','love','react'];
+const LABELS={todo:'à tester',ok:'testé et toléré',love:'coup de cœur',react:'réaction, à revoir'};
+const grid=document.getElementById('trackGrid'), countEl=document.getElementById('trackCount');
+const listsEl=document.getElementById('trackLists');
+const TGROUPS=[
+  {k:'love', t:'Coups de cœur', c:'var(--fruit)',
+   hint:"Les valeurs sûres. À ressortir un soir de refus, ou à marier avec un aliment que bébé boude.",
+   empty:"Rien encore — le premier viendra vite."},
+  {k:'ok', t:'Testés & tolérés', c:'var(--leaf)',
+   hint:"Passés sans problème. Les allergènes de cette liste sont à représenter ≈ 2 fois par semaine pour entretenir la tolérance.",
+   empty:"Aucun aliment validé pour l'instant."},
+  {k:'react', t:'Réactions, à revoir', c:'var(--berry)',
+   hint:"À montrer au médecin, et à ne pas retenter seul si la réaction était forte.",
+   empty:"Aucune réaction signalée. Tant mieux."}
+];
+function renderTrack(){
+  grid.innerHTML='';
+  FOODS.forEach(f=>{
+    const st=state[f]||'todo';
+    const b=document.createElement('button');
+    b.className='food'; b.type='button'; b.textContent=f;
+    if(st!=='todo') b.dataset.state=st;
+    b.title=`${f} — ${LABELS[st]}`;
+    b.setAttribute('aria-label',b.title);
+    b.addEventListener('click',()=>{
+      const cur=state[f]||'todo';
+      const next=order[(order.indexOf(cur)+1)%order.length];
+      if(next==='todo') delete state[f]; else state[f]=next;
+      try{ localStorage.setItem(KEY,JSON.stringify(state)); }catch(e){}
+      renderTrack();
+    });
+    grid.appendChild(b);
+  });
+  const n=s=>Object.values(state).filter(v=>v===s).length;
+  const ok=n('ok'), love=n('love'), re=n('react');
+  countEl.textContent=`${ok} toléré(s) · ${love} coup(s) de cœur · ${re} à revoir · ${FOODS.length-ok-love-re} à tester`;
+
+  listsEl.innerHTML=TGROUPS.map(g=>{
+    const items=FOODS.filter(f=>state[f]===g.k); // FOODS suit l'ordre du calendrier
+    const body=items.length
+      ? `<ul>${items.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>`
+      : `<p class="none">${esc(g.empty)}</p>`;
+    return `<div class="tlist${items.length?'':' empty'}">
+      <h3><span class="dot" style="background:${g.c}"></span>${esc(g.t)}<span class="cnt">${items.length}</span></h3>
+      <p class="hint">${esc(g.hint)}</p>${body}</div>`;
+  }).join('');
+}
+renderTrack();
+document.getElementById('resetTrack').addEventListener('click',()=>{
+  if(confirm('Remettre tous les aliments à « à tester » ?')){ state={}; try{localStorage.removeItem(KEY);}catch(e){} renderTrack(); }
+});
+
+/* ---------- Onglets ---------- */
+const tabBtns=[...document.querySelectorAll('.tabs button')];
+tabBtns.forEach(b=>b.addEventListener('click',()=>{
+  tabBtns.forEach(x=>x.setAttribute('aria-selected', String(x===b)));
+  document.querySelectorAll('.panel').forEach(p=>{ p.hidden = p.id!=='panel-'+b.dataset.panel; });
+  window.scrollTo({top:0,behavior:'instant'});
+}));
+
+/* ---------- Thème & impression ---------- */
+const tb=document.getElementById('themeBtn'), modes=['auto','light','dark'];
+let tm=(()=>{ try{return localStorage.getItem('pc-theme')||'auto';}catch(e){return 'auto';} })();
+function applyTheme(){
+  if(tm==='auto') document.documentElement.removeAttribute('data-theme');
+  else document.documentElement.setAttribute('data-theme',tm);
+  tb.textContent='thème: '+tm;
+  try{localStorage.setItem('pc-theme',tm);}catch(e){}
+}
+applyTheme();
+tb.addEventListener('click',()=>{ tm=modes[(modes.indexOf(tm)+1)%modes.length]; applyTheme(); });
+
+let savedOpen=null;
+window.addEventListener('beforeprint',()=>{
+  const all=[...document.querySelectorAll('details.week')];
+  savedOpen=all.map(d=>d.open); all.forEach(d=>d.open=true);
+});
+window.addEventListener('afterprint',()=>{
+  if(!savedOpen) return;
+  [...document.querySelectorAll('details.week')].forEach((d,i)=>d.open=savedOpen[i]);
+  savedOpen=null;
+});
+document.getElementById('printBtn').addEventListener('click',()=>window.print());
+
+/* ---------- Impression d'une seule semaine / d'un seul mois ---------- */
+function printOnly(target, title, subtitle){
+  const hdr=document.createElement('div');
+  hdr.className='print-only-head';
+  hdr.innerHTML=`Petites Cuillères · ${esc(title)}<span>${esc(subtitle)}</span>`;
+  target.insertBefore(hdr, target.firstChild);
+
+  // masque tout ce qui n'est pas sur le chemin cible → racine
+  const masked=[];
+  let el=target;
+  while(el && el.parentElement && el!==document.body){
+    const p=el.parentElement;
+    for(const c of p.children){ if(c!==el){ c.classList.add('print-hide'); masked.push(c); } }
+    el=p;
+  }
+  document.body.classList.add('single-print');
+  const wasOpen = target.tagName==='DETAILS' ? target.open : null;
+  if(wasOpen!==null) target.open=true;
+
+  let done=false;
+  const cleanup=()=>{
+    if(done) return; done=true;
+    document.body.classList.remove('single-print');
+    masked.forEach(c=>c.classList.remove('print-hide'));
+    hdr.remove();
+    if(wasOpen!==null) target.open=wasOpen;
+    window.removeEventListener('afterprint',cleanup);
+  };
+  window.addEventListener('afterprint',cleanup);
+  window.print();
+  setTimeout(cleanup,2000); // filet de sécurité si afterprint ne se déclenche pas
+}
+
+document.addEventListener('click',e=>{
+  const btn=e.target.closest('.mini-print');
+  if(!btn) return;
+  e.preventDefault(); e.stopPropagation(); // ne pas replier le <details>
+  if(btn.dataset.print==='week'){
+    const wk=btn.closest('details.week');
+    const sum=wk.querySelector('summary').textContent.replace(/imprimer$/,'').trim();
+    printOnly(wk, btn.dataset.head, sum);
+  }else{
+    const mo=btn.closest('.month');
+    printOnly(mo, btn.dataset.head, mo.querySelector('h3').textContent);
+  }
+});
+</script>
